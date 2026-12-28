@@ -1,0 +1,75 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/systems/WeatherOverlay.gd" id="1_weather"]
+[ext_resource type="Shader" path="res://assets/shaders/fog_overlay.gdshader" id="2_fog"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fog"]
+shader = ExtResource("2_fog")
+shader_parameter/fog_color = Color(0.75, 0.82, 0.88, 0.28)
+shader_parameter/density = 0.15
+shader_parameter/scroll_speed = Vector2(0.02, 0.01)
+
+[node name="WeatherOverlay" type="Node2D"]
+script = ExtResource("1_weather")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
+[node name="WeatherLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="FogRect" type="ColorRect" parent="WeatherLayer"]
+material = SubResource("ShaderMaterial_fog")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RainParticles" type="CPUParticles2D" parent="WeatherLayer"]
+position = Vector2(320, -10)
+emitting = false
+amount = 90
+lifetime = 0.85
+emission_shape = 3
+emission_rect_extents = Vector2(380, 10)
+direction = Vector2(-0.2, 1)
+spread = 4.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 340.0
+initial_velocity_max = 420.0
+scale_amount_min = 1.5
+scale_amount_max = 2.5
+color = Color(0.68, 0.84, 1, 0.55)
+
+[node name="SnowParticles" type="CPUParticles2D" parent="WeatherLayer"]
+position = Vector2(320, -10)
+emitting = false
+amount = 65
+lifetime = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(360, 10)
+direction = Vector2(-0.3, 1)
+spread = 22.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 45.0
+initial_velocity_max = 85.0
+scale_amount_min = 1.5
+scale_amount_max = 3.0
+color = Color(0.9, 0.95, 1, 0.75)
+
+[node name="FireflyParticles" type="CPUParticles2D" parent="WeatherLayer"]
+position = Vector2(320, 180)
+emitting = false
+amount = 30
+lifetime = 3.5
+emission_shape = 3
+emission_rect_extents = Vector2(300, 170)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 18.0
+scale_amount_min = 2.0
+scale_amount_max = 3.5
+color = Color(0.95, 0.96, 0.55, 0.82)
